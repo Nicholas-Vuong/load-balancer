@@ -1,0 +1,29 @@
+# Load balancer simulation config
+
+# General
+clock_cycles=10000
+seed=412
+use_color=true
+log_path=logs/10_servers_10000_cycles.log
+
+# Queue and scaling behavior
+initial_servers=10
+queue_fill_factor=80
+min_queue_per_server=50
+max_queue_per_server=80
+adjust_cooldown=25
+
+# Request generation
+min_request_time=2
+max_request_time=6
+min_arrivals_per_cycle=1
+max_arrivals_per_cycle=3
+processing_probability=0.5
+
+# Bonus switch mode (routes P and S to separate load balancers)
+enable_switch=false
+processing_initial_servers=5
+streaming_initial_servers=5
+
+# Firewall ranges (comma-separated)
+blocked_ranges=10.0.0.0-10.255.255.255,192.168.0.0-192.168.255.255

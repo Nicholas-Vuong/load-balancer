@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSCE 412 Project 3 Design Document</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>CSCE 412 Project 3: Load Balancer Design</h1>
+    <p><span class="badge">Branding:</span> Nicholas Vuong | TAMU</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>System Workflow (Flow Diagram)</h2>
+      <div class="flow">
+Start -> Read Config -> Build Load Balancer(s) -> Fill Queue (servers * 100)
+  -> For each clock cycle:
+     1) Generate random requests (IP in, IP out, time, type)
+     2) Firewall block check for incoming IP ranges
+     3) Push accepted requests into queue
+     4) Assign queued requests to idle web servers
+     5) Process each active server for one cycle
+     6) Complete jobs and log events
+     7) Rebalance servers:
+        - If queue > 80 * servers, add one server
+        - If queue < 50 * servers, remove one idle server
+        - Wait cooldown n cycles before next rebalance
+End -> Print statistics summary -> Write log file
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2>UML-Style Class Overview</h2>
+        <p><strong>Request</strong>: inIp, outIp, time, jobType, id</p>
+        <p><strong>WebServer</strong>: holds current request, time remaining, assign/tick/busy methods</p>
+        <p><strong>LoadBalancer</strong>: request queue, vector of servers, firewall, stats, dispatch and rebalance logic</p>
+        <p><strong>Switch (Bonus)</strong>: routes P jobs to Processing-LB and S jobs to Streaming-LB</p>
+      </article>
+
+      <article class="card">
+        <h2>Text Description</h2>
+        <p>
+          The simulation starts by loading all parameters from a configuration file so behavior can be tuned
+          without changing source code. It creates one load balancer (or two if switch mode is enabled),
+          seeds an initial queue, and then runs for a fixed number of clock cycles.
+        </p>
+        <p>
+          Each cycle introduces new random requests and sends them through firewall checks. Idle servers
+          pull from the queue and process one job at a time. The load balancer tracks queue pressure and
+          dynamically adds or removes servers after a cooldown period to keep queue size in the target
+          window. Logs capture key events and final summaries report throughput, scaling activity, and
+          queue behavior.
+        </p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    Project 3 pre-deliverable design page. Host this folder on people.tamu.edu.
+  </footer>
+</body>
+</html>
